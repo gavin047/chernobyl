@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CHENORBYL — Declassified Chronicle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Georgia&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-overlay">
+      <h1>CHENORBYL</h1>
+      <p class="subtitle">Men in Lead Walking into Death – April 26, 1986</p>
+    </div>
+    <img src="https://cdn.theatlantic.com/media/img/photo/2019/06/chernobyl-disaster-photos-1986/c01_543728038-1/original.jpg" alt="Liquidators in protective suits clearing debris on the reactor roof" class="hero-img">
+  </header>
+
+  <div class="warning">
+    ⚠️ LETHAL EXPOSURE ARCHIVE ⚠️<br>
+    Liquidators and bio-robots in inadequate gear facing open reactor radiation.
+  </div>
+
+  <main class="magazine-flow">
+    <section class="intro">
+      <h2>First Responders – Firefighters Unprotected</h2>
+      <p>Arriving with basic masks and suits, they faced the open core without full knowledge of the danger.</p>
+      <img src="https://live-production.wcms.abc-cdn.net.au/0c851de2f2df8505693540db3f9073b0?impolicy=wcms_crop_resize&cropH=532&cropW=800&xPos=0&yPos=32&width=862&height=575" alt="Bio-robot in lead apron shoveling radioactive graphite" class="pull-img right">
+    </section>
+
+    <aside class="pull-quote floating">
+      <blockquote>
+        "90 seconds on the roof. Shovel. Run. Or stay and die."<br>
+        — Bio-robot account
+      </blockquote>
+    </aside>
+
+    <section class="bio-robots">
+      <h2>Bio-Robots: The Roof Cleaners</h2>
+      <p>Human replacements for failed machines—short shifts in lead-plated suits to throw debris off Reactor 3 roof.</p>
+      <div class="image-grid">
+        <img src="https://cdn.theatlantic.com/media/img/photo/2019/06/chernobyl-disaster-photos-1986/c01_543728038-1/original.jpg" alt="Liquidators shoveling debris in heavy protective clothing" class="grid-img">
+        <img src="https://kottke.org/cdn-cgi/image/format=auto,fit=scale-down,width=1200,metadata=none//plus/misc/images/chernobyl-86-02.jpg" alt="Group of bio-robots in gas masks and lead aprons" class="grid-img">
+        <img src="https://preview.redd.it/46z82vqpq9931.png?width=712&format=png&auto=webp&s=51e89eb5e52ccc0f7c177e061d0d25b402dd3d0b" alt="Workers in full gear moving contaminated material" class="grid-img">
+      </div>
+    </section>
+
+    <section class="timeline-section">
+      <h2>Exposure Moments</h2>
+      <div class="timeline-strip">
+        <div class="event"><span>01:23</span> Explosion – Immediate exposure</div>
+        <div class="event"><span>01:26</span> Firefighters enter without proper suits</div>
+        <div class="event"><span>May 1986</span> Bio-robots clear roof in deadly shifts</div>
+      </div>
+      <img src="https://2.bp.blogspot.com/-j7yjTu7yAGQ/XPXtagNBVKI/AAAAAAAAQr0/c35y4WJHt3gjm2Ep6kgW2-UbOlViC1lRwCLcBGAs/s1600/Chernobyl_Disaster_1986%2B%25287%2529.jpg" alt="Close-up of liquidator in gas mask on contaminated roof" class="pull-img left">
+    </section>
+
+    <section class="witnesses">
+      <h2>Survivor Voices</h2>
+      <blockquote class="witness">"We were cannon fodder in lead vests."</blockquote>
+      <img src="https://preview.redd.it/f68zudxnoy031.png?width=900&format=png&auto=webp&s=1ae83498e65fc784c292f2bff34acfbcd10886f9" alt="Bio-robots working amid radioactive wreckage" class="full-wide">
+    </section>
+
+    <section class="media">
+      <h2>Multimedia Echoes</h2>
+      <audio controls>
+        <source src="./files/Chernobyl  - Ruskovo.mp3" type="audio/mpeg">
+      </audio>
+      <p>Liquidator testimony on the roof work.</p>
+
+      <audio controls>
+        <source src="https://upload.wikimedia.org/wikipedia/commons/5/5b/Records_of_telephone_conversations_in_the_night_of_the_Chernobyl_disaster.ogg" type="audio/ogg">
+      </audio>
+      <p>Night-of disaster calls.</p>
+
+      <div class="video-container">
+        <iframe width="100%" height="315" src="./files/Chernobyl Hour by Hour .mp4" title="Chernobyl HBO Trailer" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section class="legacy">
+      <h2>The Sacrifice</h2>
+      <p>Thousands sent in suits that offered little protection against the invisible killer.</p>
+      <img src="https://live-production.wcms.abc-cdn.net.au/0c851de2f2df8505693540db3f9073b0?impolicy=wcms_crop_resize&cropH=532&cropW=800&xPos=0&yPos=32&width=862&height=575" alt="Liquidator in lead apron on the deadly roof" class="full-wide">
+    </section>
+  </main>
+
+  <footer>
+    Archival photos from The Atlantic, ABC, historical collections. Their suits couldn't save them.
+  </footer>
+
+  <!-- Geiger audio -->
+  <audio id="geiger-audio" loop>
+    <source src="https://assets.codepen.io/605876/geiger-counter.mp3" type="audio/mpeg">
+  </audio>
+  <div class="audio-controls">
+    <button id="enable-btn" onclick="playGeiger()">Geiger On</button>
+    <button id="mute-btn" style="display:none;" onclick="pauseGeiger()">Geiger Off</button>
+  </div>
+
+  <script>
+    const audio = document.getElementById('geiger-audio');
+    function playGeiger() { 
+      audio.muted = false; 
+      audio.play().then(() => { 
+        document.getElementById('enable-btn').style.display = 'none'; 
+        document.getElementById('mute-btn').style.display = 'inline'; 
+      }).catch(e => console.log('Play failed:', e)); 
+    }
+    function pauseGeiger() { 
+      audio.pause(); 
+      document.getElementById('mute-btn').style.display = 'none'; 
+      document.getElementById('enable-btn').style.display = 'inline'; 
+    }
+  </script>
+</body>
+</html>

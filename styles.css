@@ -1,0 +1,159 @@
+:root {
+  --paper: #f2eecb;          /* Warm aged paper base */
+  --paper-dark: #e0d3af;     /* Darker variant for overlays/sections */
+  --text: #1a1c1a;           /* Deep black for headlines */
+  --text-body: #2c2c2c;      /* Softer for body text */
+  --accent: #8c6433;         /* Sepia-brown for accents */
+  --border: #d9bda5;         /* Faded border */
+  --shadow: rgba(0,0,0,0.18);
+}
+
+body {
+  background: var(--paper);
+  color: var(--text-body);
+  font-family: 'Georgia', serif;
+  line-height: 1.7;
+  font-size: 1.15rem;
+  /* Subtle old paper noise/grain texture */
+  background-image: 
+    radial-gradient(circle at 15% 25%, rgba(180,160,100,0.05) 0%, transparent 15%),
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="5" /><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0"/></filter><rect width="100%" height="100%" filter="url(%23grain)" opacity="0.15"/></svg>');
+  background-attachment: fixed; /* Keeps texture static on scroll */
+}
+
+.hero {
+  height: 85vh;              /* Slightly taller for more impact */
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.75), rgba(0,0,0,0.55));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #f0e8c0;
+  text-align: center;
+  padding: 2rem;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(70%) contrast(130%) brightness(75%) grayscale(15%); /* Stronger vintage/dreadful tone */
+}
+
+.warning {
+  background: rgba(198, 40, 40, 0.12); /* Deeper subtle red danger tint */
+  border: 2px solid #c62828;
+  color: #b71c1c;
+  margin: 2.5rem auto;
+  max-width: 1000px;
+  padding: 1.8rem;
+  text-align: center;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(198, 40, 40, 0.15);
+}
+
+.magazine-flow {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 1rem 4rem 4rem;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin: 2.5rem 0;
+}
+
+.grid-img,
+.pull-img,
+.full-wide {
+  width: 100%;
+  border: 12px solid #e0d0b0; /* Slightly yellower border for vintage frame */
+  box-shadow: 0 12px 35px var(--shadow);
+  filter: sepia(70%) contrast(125%) brightness(78%) grayscale(12%); /* Heavier eerie filter */
+  transition: transform 0.3s ease;
+}
+
+.grid-img:hover,
+.pull-img:hover,
+.full-wide:hover {
+  transform: scale(1.03); /* Subtle zoom on hover for engagement */
+}
+
+.full-bleed {
+  grid-column: span 2;
+}
+
+.pull-quote.large {
+  font-size: 2.5rem;
+  line-height: 1.3;
+  padding: 2.2rem 2.8rem;
+  transform: rotate(-3.5deg);
+  top: 12%;
+  right: -8%;
+  width: 42%;
+  background: rgba(255, 248, 232, 0.92);
+  border: 1px dashed var(--border);
+  box-shadow: 12px 12px 40px rgba(0,0,0,0.2);
+}
+
+.timeline-strip .event {
+  background: linear-gradient(to right, var(--accent), #a07a4a);
+  color: white;
+  padding: 1.3rem 1.6rem;
+  border-radius: 8px;
+  box-shadow: 4px 4px 12px rgba(0,0,0,0.15);
+  font-weight: bold;
+}
+
+.audio-controls {
+  text-align: center;
+  margin: 3rem 0;
+}
+
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 1rem 2.2rem;
+  margin: 0.8rem;
+  cursor: pointer;
+  font-size: 1.2rem;
+  box-shadow: 3px 3px 10px rgba(0,0,0,0.2);
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #a07a4a;
+}
+
+footer {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--paper-dark);
+  border-top: 3px solid var(--border);
+  color: #4a4a4a;
+  font-style: italic;
+}
+
+@media (max-width: 1000px) {
+  .magazine-flow { padding: 1rem 1.5rem; }
+  .image-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .pull-quote.floating.large {
+    position: static;
+    width: 100%;
+    transform: none;
+    margin: 3rem 0;
+    padding: 1.8rem;
+  }
+  .hero { height: 60vh; }
+  .hero-img { object-fit: cover; }
+}
